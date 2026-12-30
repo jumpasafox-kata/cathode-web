@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cathode — Dual-trace audio oscilloscope &amp; vector generator</title>
+<meta name="description" content="Cathode 1.8.4 is a dual-trace audio oscilloscope and 19-generator vector instrument for AU, VST3 and CLAP, living in a tiny retro desktop. Play the browser demo.">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" type="image/png" href="assets/img/thumbnail.png">
+<link rel="preload" href="assets/fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#demo">Skip to the playable demo</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="#top" aria-label="Cathode, back to top">
+      <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+        <path d="M14 3 C22 3 25 9 25 14 C25 19 22 25 14 25 C9 25 4 21 4 14 C4 8 8 3 14 3 Z" fill="none" stroke="#a6ecff" stroke-width="1.6"/>
+        <path d="M3 14 C6 8 10 6 14 6 C19 6 23 10 25 14 C22 20 18 22 14 22 C9 22 5 18 3 14 Z" fill="none" stroke="#ff9f43" stroke-width="1.3" opacity=".85"/>
+      </svg>
+      <span class="brand-name">CATHODE</span>
+      <span class="brand-ver">1.8.4</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#generators">Generators</a>
+      <a href="#features">Features</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#get">Get 1.8.4</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">DUAL-TRACE AUDIO OSCILLOSCOPE &amp; VECTOR GENERATOR</p>
+      <h1>See your sound.<br><span>Then play the picture.</span></h1>
+      <p class="lead">Cathode is a dual-trace audio oscilloscope and vector generator for AU, VST3 and CLAP hosts, with a standalone app for everything else. It gives you a small, familiar desktop to work in — and underneath it, nineteen generator layers that turn the same X/Y picture into sound.</p>
+      <p class="lead lead-sub">As an analyser, Cathode is a clean pass-through: it looks at the signal without changing a sample. As an instrument, the vector generator draws its shape as audio, so the figure on screen is the figure you hear.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          Play the browser demo
+        </a>
+        <a class="btn btn-ghost" href="#features">Explore the features</a>
+      </div>
+      <ul class="hero-stats" aria-label="Cathode at a glance">
+        <li><b>19</b><span>generator layers</span></li>
+        <li><b>4</b><span>scopes</span></li>
+        <li><b>27</b><span>tuning systems</span></li>
+        <li><b>4</b><span>formats</span></li>
+      </ul>
+    </div>
+    <figure class="hero-art">
+      <div class="hero-art-frame">
+        <img src="assets/img/cover.png" width="1280" height="720" alt="Cathode cover artwork: a glowing cyan 3:2 Lissajous figure and an amber 1:2 figure on a dark grid, with the title Cathode — Vector Generator and X/Y Scope, AU, VST3, CLAP and Standalone.">
+      </div>
+      <figcaption><span class="dot cyan"></span>Version 1.8.4 <span class="sep">·</span> macOS 11+ universal <span class="sep">·</span> Linux x86_64</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="release-strip" aria-label="What is new in version 1.8.4">
+      <span class="release-tag">NEW IN 1.8.4</span>
+      <span>1999 is now the default theme</span>
+      <span>Legible 16 px icons across the 1999 desktop</span>
+      <span>Hello start menu icons</span>
+      <span>Repeatable macOS packaging</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ DEMO -->
+<section class="section demo-section" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">PLAYABLE DEMO <span class="eyebrow-line"></span> RUNS IN YOUR BROWSER</p>
+      <h2>The 1999 desktop, live in this page.</h2>
+      <p class="section-lead">A working slice of Cathode 1.8.4: the teal Windows 95 desktop, Oscilloscope V2 and six generator engines, rebuilt to run in your browser. Click the folders, drag the windows, move the controls — and listen. Nothing to install, nothing uploaded.</p>
+    </div>
+
+    <div class="demo-shell">
+      <div class="desktop-shell" id="desktop-shell">
+        <div class="desktop" id="desktop" aria-label="Cathode 1999 desktop demo">
+          <div class="desk-menubar">
+            <div class="desk-menus">
+              <span>File</span><span>Edit</span><span>View</span><span>Special</span>
+              <button type="button" class="desk-menu-btn" data-open="help" title="Open the demo help window">Help</button>
+            </div>
+            <div class="desk-brand">Cathode 1.8.4</div>
+          </div>
+
+          <div class="desk-area">
+            <button type="button" class="desk-icon" data-open="generators" title="Open Generators">
+              <img src="assets/img/generators_folder.png" width="32" height="32" alt="">
+              <span>Generators</span>
+            </button>
+            <button type="button" class="desk-icon" data-open="scopes" title="Open Scopes">
+              <img src="assets/img/scopes_folder.png" width="32" height="32" alt="">
+              <span>Scopes</span>
+            </button>
+            <div class="windows-layer" id="windows-layer"></div>
+          </div>
+
+          <div class="start-menu" id="start-menu" hidden>
+            <button type="button" class="start-item" data-open="generators">
+              <img src="assets/img/generators_folder_16.png" width="16" height="16" alt="">Generators
+            </button>
+            <button type="button" class="start-item" data-open="scopes">
+              <img src="assets/img/scopes_folder_16.png" width="16" height="16" alt="">Scopes
+            </button>
+            <div class="start-sep"></div>
+            <button type="button" class="start-item" data-open="help">
+              <span class="start-ico start-ico-help" aria-hidden="true">?</span>Help
+            </button>
+            <button type="button" class="start-item" data-open="about">
+              <span class="start-ico start-ico-about" aria-hidden="true">i</span>About this demo
+            </button>
+          </div>
+
+          <div class="taskbar">
+            <button type="button" class="start-btn" id="start-btn" aria-label="Hello start menu">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                <path d="M2 13.5 C2.6 6 7.5 2 14 2 C13.4 9.5 9 13.5 2.6 13.5 Z" fill="#3fa04d" stroke="#1c5a25" stroke-width="1"/>
+                <path d="M4.2 12.2 C6 8.4 8.8 5.8 11.8 4.2" fill="none" stroke="#c6ecbd" stroke-width="1"/>
+              </svg>
+              <span>Hello</span>
+            </button>
+            <div class="task-buttons" id="task-buttons"></div>
+            <div class="task-clock" id="clock" aria-label="Clock">--:--</div>
+          </div>
+
+          <div class="start-overlay" id="start-overlay">
+            <div class="start-card">
+              <p class="start-kicker">BROWSER DEMO · CATHODE 1.8.4</p>
+              <h3>Play the 1999 desktop</h3>
+              <p>Six generators and the X-Y scope, running live in your browser. Sound is synthesised on your device.</p>
+              <button type="button" class="btn btn-primary start-go" id="start-audio-btn">▶ Start the demo</button>
+              <p class="start-note">Turn your volume to a comfortable level first. Nothing is uploaded.</p>
+              <p class="start-error" id="start-error" role="alert"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="demo-pan-hint" id="demo-pan-hint">Swipe sideways on the desktop to reach the scope and taskbar. It is easier to play in landscape or on a computer.</p>
+
+      <div class="demo-toolbar">
+        <div class="demo-presets" role="group" aria-label="Demo presets">
+          <span class="toolbar-label">TRY</span>
+          <button type="button" class="chip" data-preset="lissajous">Lissajous 3:2</button>
+          <button type="button" class="chip" data-preset="butterfly">Butterfly</button>
+          <button type="button" class="chip" data-preset="blubb">Blubb</button>
+          <button type="button" class="chip" data-preset="starfield">Starfield</button>
+          <button type="button" class="chip" data-preset="sincos">Sincos Demo</button>
+          <button type="button" class="chip" data-preset="chord">Chord Maj7</button>
+        </div>
+        <div class="demo-audio">
+          <span class="demo-status" id="demo-status">Audio off</span>
+          <button type="button" class="chip chip-btn" id="demo-pause">Pause audio</button>
+          <label class="demo-vol">
+            <span>Volume</span>
+            <input id="demo-volume" type="range" min="0" max="100" value="35" aria-label="Demo volume">
+            <output id="demo-volume-val">35%</output>
+          </label>
+        </div>
+      </div>
+
+      <p class="demo-note"><b>About this demo:</b> six of the nineteen generators (Vector, Chord, Blubb, Butterfly, Starfield and Sincos Demo) and one of the four scopes (Oscilloscope V2) are playable here; the full plug-in has the rest. The built-in stereo drone stands in for your DAW track on GEN MIX — with VEC ON, turn GEN MIX between Dry and Vector to hear the crossfade. To hear a layer on its own, set GEN GAIN to −60 dB and GEN MIX to Vector. Best with headphones or speakers at a comfortable level.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">THE DESKTOP</p>
+      <h2>A desktop, not a control panel.</h2>
+      <p class="section-lead">Cathode opens as a tiny computer desktop. Two folders sit on it — <b>Generators</b> and <b>Scopes</b> — and each module opens in its own draggable window. Windows can be shaded with a double-click, zoomed, stacked and rearranged, and the Control Strip keeps every open module one click away.</p>
+    </div>
+
+    <div class="theme-grid">
+      <article class="theme-card">
+        <div class="theme-preview tp-1999" aria-hidden="true">
+          <div class="tp-menubar"></div>
+          <div class="tp-window"><div class="tp-titlebar"></div><div class="tp-lines"><i></i><i></i><i></i></div></div>
+          <div class="tp-taskbar"><span class="tp-start">Hello</span><span class="tp-tab"></span></div>
+        </div>
+        <div class="theme-body">
+          <span class="tag tag-amber">Default in 1.8.4</span>
+          <h3>1999</h3>
+          <p>A teal Windows 95 desktop, grey bevelled windows, and a taskbar with a Hello button, task buttons and a clock. Legible 16 px module icons sit in the title bars, the taskbar and the Hello start menu.</p>
+        </div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-preview tp-lithium" aria-hidden="true">
+          <div class="tp-menubar"></div>
+          <div class="tp-window"><div class="tp-titlebar"></div><div class="tp-lines"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="theme-body">
+          <span class="tag">Original</span>
+          <h3>Lithium</h3>
+          <p>The original Mac OS 9 look: a grey menu bar, pinstriped title bars, a rainbow Lissajous mark and grey OS 9 controls.</p>
+        </div>
+      </article>
+      <article class="theme-card">
+        <div class="theme-preview tp-redstar" aria-hidden="true">
+          <div class="tp-menubar"><i></i></div>
+          <div class="tp-window"><div class="tp-titlebar"><b></b><b></b><b></b></div><div class="tp-lines"><i></i><i></i><i></i></div></div>
+          <div class="tp-dock"><i></i><i></i><i></i></div>
+        </div>
+        <div class="theme-body">
+          <span class="tag">Aqua</span>
+          <h3>Red Star</h3>
+          <p>A silver Aqua-style desktop with a black menu bar, red star, glossy red, amber and green window controls, blue sliders and a dark dock-like Control Strip.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="center-note">Nine Windows-era wallpapers can sit behind the desktop, and the entire screen — open windows, positions, shade state, theme, wallpaper and editor size — is saved with the project. Switch skins from <b>View &gt; Theme</b>; the choice is independent of the wallpaper.</p>
+
+    <div class="about-grid">
+      <article class="panel">
+        <span class="panel-num">01</span>
+        <h3>Nineteen generators</h3>
+        <p>The Generators folder holds four original sound layers — Vector Generator, Chord Generator, Sub Oscillator and Noise Generator — and fifteen ports of classic Max for Live visual generators, rebuilt as native plug-in modules.</p>
+        <p>Every generator has its own window, its own controls and MIDI note handling. All controls are automatable and saved with the session.</p>
+        <a class="text-link" href="#generators">See all 19 generators <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="panel">
+        <span class="panel-num">02</span>
+        <h3>Four scopes</h3>
+        <p><b>Oscilloscope 1.1</b> shows a large Y-T trace and a small X-Y figure at once. <b>Oscilloscope V2</b> draws an X-Y figure with Line Strip, Lines and Points modes, beam bloom, hue and saturation. <b>Visualiser</b> adds an XY scope, spectrum, sonogram and Y-T view, and <b>Chladni</b> turns the plate into a particle instrument.</p>
+        <p>Every scope taps the final plug-in output, so the displays follow the generators without a second instance.</p>
+        <a class="text-link" href="#scopes">Meet the scopes <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="panel">
+        <span class="panel-num">03</span>
+        <h3>Tuning that closes the figure</h3>
+        <p>The chord generator plays eight just-intonation voicings — fifth, sus4, major, minor, maj7, min7, dom7 and add 9 — on a root you choose. Because the ratios are exact, the chord’s Lissajous figure closes instead of precessing.</p>
+        <p>The tuning engine offers 27 systems, from 12-TET and just intonation through Pythagorean, quarter-comma meantone, 19- to 96-TET, Partch 43 and Bohlen-Pierce. The on-screen tuner names the incoming pitch against the selected system, for example <code>A3 +2.4¢</code> or <code>7\19 −3.2¢</code>.</p>
+      </article>
+      <article class="panel">
+        <span class="panel-num">04</span>
+        <h3>Analyser and instrument</h3>
+        <p>At generator mix 0, Cathode is a clean pass-through: the audio is never altered and nothing is written to the sample stream. Turn up the Vector Generator and the same X/Y shape becomes audio, either layered over the track or replacing it — mix and gain are smoothed over 20 ms, so they never click.</p>
+        <p>MIDI note-on opens the wet gate, pitch tracks the tonal generators, velocity scales the layer and note-off closes it. With no MIDI notes, the generators keep their free-running behaviour.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ GENERATORS -->
+<section class="section section-alt" id="generators">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">THE ENGINE ROOM</p>
+      <h2>Nineteen generators. Four scopes.</h2>
+      <p class="section-lead">Original sound layers and native ports of classic visual generators, all in one plug-in. The modules marked <span class="tag tag-cyan">Playable in the demo</span> are also in the browser demo above.</p>
+    </div>
+
+    <h3 class="group-title">Original layers <span class="count">4</span></h3>
+    <div class="module-grid">
+      <article class="module-card">
+        <img src="assets/img/vector.png" width="32" height="32" alt="">
+        <div><h4>Vector Generator <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>A phasor-driven X/Y oscillator that draws its shape as sound: Circle, Lissajous, Polygon, Spiral, Star, Rose, Figure Eight and Spiro, with ROTATE, SKEW and FOLD warps plus rate, gain and mix.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/chord.png" width="32" height="32" alt="">
+        <div><h4>Chord Generator <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>Eight just-intonation voicings on a configurable root, played as a second layer over the track and spread across the stereo field with constant-power panning.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/sub.png" width="32" height="32" alt="">
+        <div><h4>Sub Oscillator</h4>
+        <p>A sine an octave below the chord root, tuned by the current tuning system.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/noise.png" width="32" height="32" alt="">
+        <div><h4>Noise Generator</h4>
+        <p>Decorrelated stereo white noise with its own power switch and level.</p></div>
+      </article>
+    </div>
+
+    <h3 class="group-title">Ported generators <span class="count">15</span></h3>
+    <div class="module-grid module-grid-3">
+      <article class="module-card">
+        <img src="assets/img/blubb.png" width="32" height="32" alt="">
+        <div><h4>Blubb <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>Quadrature sine droplets scattered by a random centre offset, so the X-Y view fills with small rings. Density, size, react, jump, hi-top, attack, release and level.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/boing.png" width="32" height="32" alt="">
+        <div><h4>Boing</h4>
+        <p>A skewed triangle scans a rotating sphere; width and position jump, and Z-depth projects the result into a stereo spiral. Auto-plucked from a rate clock with its own pitch and decay envelopes.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/butterfly.png" width="32" height="32" alt="">
+        <div><h4>Butterfly <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>The transcendental butterfly curve as a stereo oscillator. Fly, Flower and Round weight the wings, Flutter bends the angle and Whiny adds the original’s frequency wobble.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/fractal_spiral.png" width="32" height="32" alt="">
+        <div><h4>Fractal Spiral</h4>
+        <p>The 3D endless-zoom spiral: a skewed triangle feeds three spherical spiral stages, two generations blend through a sine window, and Z-Dark feeds the previous Z back into the scan.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/kepler_bouwkamp.png" width="32" height="32" alt="">
+        <div><h4>Kepler-Bouwkamp</h4>
+        <p>A skewed triangle walks a sequence of regular polygons, each returning to the next through its inscribed circle; consecutive polygons scale by the inradius chain.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/line_horizon.png" width="32" height="32" alt="">
+        <div><h4>Line Horizon</h4>
+        <p>Stacked horizontal lines cut by Density and shaped by Bow, Split and Squeeze, with a clipped sunrise arc drawn on the second half of the scan.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/mushrooms.png" width="32" height="32" alt="">
+        <div><h4>Mushrooms</h4>
+        <p>A mushroom cap and stem grown in one skewed scan. Density rings the cap, Head sets where cap and stem meet, and Wobble, Number, Width and Apart bend the group.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/nyquist_shannon.png" width="32" height="32" alt="">
+        <div><h4>Nyquist-Shannon</h4>
+        <p>A sampling and aliasing demonstration: the rising half of a triangle scan draws the sampled sine, the falling half draws the reconstructed interpretation. A teaching curve, not a conventional synth.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/radar.png" width="32" height="32" alt="">
+        <div><h4>Radar</h4>
+        <p>Nested rings around a movable centre, projected through perspective into a 3D radar tunnel, with rotation, laps, fade, ratio and nine geometry switches.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/sincos.png" width="32" height="32" alt="">
+        <div><h4>Sincos</h4>
+        <p>An eight-harmonic additive oscillator: each harmonic puts sine on the left and cosine on the right, so H1 draws a centred circle and stacked harmonics build Lissajous figures.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/sincos.png" width="32" height="32" alt="">
+        <div><h4>Sincos Demo <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>A single phase runs through five weighted shape segments — circle, hypotenuse, catheti and sin/cos waveforms — blended continuously by Point, Hypotenuse, Catheti and Zoom.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/starfield.png" width="32" height="32" alt="">
+        <div><h4>Starfield <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>Sixteen random stars fly outward along a cubic depth curve, one at a time. Pitch bends the projection, Godspeed sets the flight rate and Level sets the output.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/text.png" width="32" height="32" alt="">
+        <div><h4>Text</h4>
+        <p>Twelve mathematical glyphs — letters, digits, space and a smiling face — scanned across the scope as editable vector text.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/trop.png" width="32" height="32" alt="">
+        <div><h4>Trop</h4>
+        <p>Two-stage nested circles: a first stage places a ring of centres and a second draws a circle around each one, with two DIV, SPREAD and RATIO pairs and a green orbit.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/wirdo.png" width="32" height="32" alt="">
+        <div><h4>Wirdo Spirals</h4>
+        <p>A triangle phasor feeds a rotating crossbow wound into a spiral, while a splash wave, two stair-step quantizers and a slew control shape the result.</p></div>
+      </article>
+    </div>
+
+    <h3 class="group-title" id="scopes">Scopes <span class="count">4</span></h3>
+    <div class="module-grid">
+      <article class="module-card">
+        <img src="assets/img/scope11.png" width="32" height="32" alt="">
+        <div><h4>Oscilloscope 1.1</h4>
+        <p>A large Y-T trace and a small X-Y figure at the same time, with Sum, L, R and L+R channels, Off, Up and Down triggering, gain and X/Y offsets.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/scope_v2.png" width="32" height="32" alt="">
+        <div><h4>Oscilloscope V2 <span class="tag tag-cyan">Playable in the demo</span></h4>
+        <p>An X-Y scope with Line Strip, Lines and Points modes, Short, Medium and Long capture windows, X/Y gain, line and point size, bloom, hue and saturation, auto colour and freeze.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/visualiser.png" width="32" height="32" alt="">
+        <div><h4>Visualiser</h4>
+        <p>An XY scope, 2048-point log-frequency spectrum analyser, scrolling sonogram and Y-T oscilloscope brought into one window with a display selector, channel, gain and freeze.</p></div>
+      </article>
+      <article class="module-card">
+        <img src="assets/img/chladni.png" width="32" height="32" alt="">
+        <div><h4>Chladni</h4>
+        <p>A particle Chladni plate: sand descends the nodal field and collects on the stationary lines. Nine pattern modes, twelve palettes, Motion and Particle controls, following the plug-in’s own pitch.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FEATURE LIST</p>
+      <h2>Everything in Cathode 1.8.4.</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <h3>Scope</h3>
+        <ul class="check-list">
+          <li>Dual-trace Y-T and X-Y display with independent signal tap.</li>
+          <li>Four scopes: Oscilloscope 1.1, Oscilloscope V2, Visualiser and Chladni.</li>
+          <li>Freeze holds the display without stopping audio.</li>
+          <li>Frequency readout and microtonal tuner in the Y-T view.</li>
+        </ul>
+      </article>
+      <article class="feature-card">
+        <h3>Generators</h3>
+        <ul class="check-list">
+          <li>Nineteen generator layers in one plug-in: Vector, Chord, Sub, Noise, Blubb, Boing, Butterfly, Fractal Spiral, Kepler-Bouwkamp, Line Horizon, Mushrooms, Nyquist-Shannon, Radar, Sincos, Sincos Demo, Starfield, Text, Trop and Wirdo Spirals.</li>
+          <li>Vector generator with eight shapes, three warp controls, rate, gain and mix. Mix and gain are smoothed over 20 ms.</li>
+          <li>Clean pass-through at mix 0; mix 1 replaces the track’s audio.</li>
+          <li>Fifteen native ports of classic Max for Live visual generators.</li>
+        </ul>
+      </article>
+      <article class="feature-card">
+        <h3>Performance &amp; tuning</h3>
+        <ul class="check-list">
+          <li>MIDI note-on opens the wet gate; pitch tracks the tonal generators; velocity scales the layer; note-off closes it.</li>
+          <li>Chord generator with eight just-intonation voicings and constant-power stereo spread.</li>
+          <li>27 tuning systems from 12-TET to Partch 43 and Bohlen-Pierce.</li>
+          <li>On-screen tuner with cents/step readout.</li>
+          <li>Every control automatable and saved with the session.</li>
+        </ul>
+      </article>
+      <article class="feature-card">
+        <h3>Interface</h3>
+        <ul class="check-list">
+          <li>Three complete desktop themes: 1999 (default), Lithium and Red Star.</li>
+          <li>Nine switchable wallpapers.</li>
+          <li>Draggable, closable, zoomable windows with WindowShade.</li>
+          <li>Control Strip with a tile for every open module.</li>
+          <li>Contextual menu bar and built-in Help covering every module.</li>
+          <li>Editor size and desktop state saved with the project.</li>
+          <li>Resizable editor from 1000 × 700 to 1900 × 1200.</li>
+        </ul>
+      </article>
+      <article class="feature-card feature-card-wide">
+        <h3>Formats</h3>
+        <ul class="check-list check-list-cols">
+          <li>AU, VST3 and CLAP plug-ins plus standalone on macOS.</li>
+          <li>VST3 and CLAP plug-ins plus standalone on Linux.</li>
+          <li>Universal macOS binary: Apple Silicon + Intel.</li>
+          <li>No iLok, dongle or online activation.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COMPATIBILITY -->
+<section class="section section-alt" id="compatibility">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">COMPATIBILITY</p>
+      <h2>Formats, hosts and platforms.</h2>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3 class="panel-title">Formats by platform</h3>
+        <div class="table-scroll">
+          <table class="matrix">
+            <thead><tr><th scope="col">Format</th><th scope="col">macOS 11+</th><th scope="col">Linux x86_64</th><th scope="col">Windows</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">AU</th><td class="yes">Yes</td><td class="no">—</td><td class="no">Not included in 1.8.4</td></tr>
+              <tr><th scope="row">VST3</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Not included in 1.8.4</td></tr>
+              <tr><th scope="row">CLAP</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Not included in 1.8.4</td></tr>
+              <tr><th scope="row">Standalone</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">Not included in 1.8.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">macOS builds are universal (<code>arm64</code> + <code>x86_64</code>). Linux packages are x86_64 only.</p>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Hosts</h3>
+        <p class="small-note">Cathode uses the standard plug-in formats, so any host that supports AU, VST3 or CLAP can load it. Common examples and the formats each accepts:</p>
+        <div class="table-scroll">
+          <table class="matrix matrix-hosts">
+            <thead><tr><th scope="col">Host</th><th scope="col">AU</th><th scope="col">VST3</th><th scope="col">CLAP</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Logic Pro, GarageBand, MainStage</th><td class="yes">Yes</td><td class="no">—</td><td class="no">—</td></tr>
+              <tr><th scope="row">Ableton Live</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">—</td></tr>
+              <tr><th scope="row">Bitwig Studio</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Reaper</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Cubase / Nuendo</th><td class="no">—</td><td class="yes">Yes</td><td class="no">—</td></tr>
+              <tr><th scope="row">Studio One</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">—</td></tr>
+              <tr><th scope="row">FL Studio (macOS)</th><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">—</td></tr>
+              <tr><th scope="row">Pro Tools</th><td class="no">—</td><td class="no">—</td><td class="no">No AAX in 1.8.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel install-panel">
+      <h3 class="panel-title">Installation paths</h3>
+      <div class="two-col two-col-tight">
+        <div>
+          <h4>macOS, per user</h4>
+          <ul class="path-list">
+            <li><code>~/Library/Audio/Plug-Ins/Components/Cathode.component</code></li>
+            <li><code>~/Library/Audio/Plug-Ins/VST3/Cathode.vst3</code></li>
+            <li><code>~/Library/Audio/Plug-Ins/CLAP/Cathode.clap</code></li>
+            <li><code>Cathode.app</code> anywhere, usually <code>/Applications</code></li>
+          </ul>
+          <p class="small-note">Check the AU from Terminal with <code>auval -v aufx Ctde Roau</code>.</p>
+        </div>
+        <div>
+          <h4>Linux, per user</h4>
+          <ul class="path-list">
+            <li><code>~/.clap/Cathode.clap</code></li>
+            <li><code>~/.vst3/Cathode.vst3</code></li>
+          </ul>
+          <p class="small-note">The Linux packages also install a desktop entry and the standalone app for the current user or system-wide, depending on the package.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ REQUIREMENTS -->
+<section class="section" id="requirements">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">SYSTEM REQUIREMENTS</p>
+      <h2>What you need to run it.</h2>
+    </div>
+    <div class="req-grid">
+      <article class="panel">
+        <h3 class="panel-title">macOS</h3>
+        <ul class="check-list">
+          <li>macOS 11 Big Sur or later.</li>
+          <li>Apple Silicon or Intel Mac; the download is a universal binary.</li>
+          <li>A 64-bit AU, VST3 or CLAP host, or macOS Core Audio for the standalone app.</li>
+          <li>About 48 MB download; roughly 116 MB installed.</li>
+          <li>No iLok, dongle or internet connection required after download.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3 class="panel-title">Linux</h3>
+        <ul class="check-list">
+          <li>x86_64 distribution with glibc 2.35 or later (Ubuntu 22.04 or newer is the tested baseline).</li>
+          <li>ALSA and standard X11 desktop libraries.</li>
+          <li>A VST3 or CLAP host, or a desktop session for the standalone.</li>
+          <li>16 MB <code>.deb</code> or 21 MB tarball.</li>
+        </ul>
+      </article>
+      <article class="panel panel-warn">
+        <h3 class="panel-title">Not included in 1.8.4</h3>
+        <ul class="check-list check-list-cross">
+          <li>Windows builds are not part of this release.</li>
+          <li>AAX / Pro Tools is not supported.</li>
+          <li>32-bit hosts are not supported.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CHANGELOG -->
+<section class="section section-alt" id="changelog">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">CHANGELOG</p>
+      <h2>New in 1.8.4.</h2>
+    </div>
+    <div class="changelog-panel panel">
+      <div class="changelog-head">
+        <span class="version-badge">1.8.4</span>
+        <span class="changelog-date">3 December 2026</span>
+      </div>
+      <ul class="changelog-list">
+        <li><b>1999 is now the default theme</b> for new instances. Existing projects keep the theme saved with them.</li>
+        <li><b>New 16 px icons for the 1999 desktop</b>, including legibility fixes for Butterfly, Wirdo Spirals, Boing, Kepler-Bouwkamp, Sincos, Blubb and Oscilloscope 1.1.</li>
+        <li><b>Hello start menu icons</b> for Generators, Scopes and Help, matching the taskbar and folder artwork.</li>
+        <li><b>README and in-app help</b> updated for the 1999 default and theme descriptions.</li>
+        <li><b>Repeatable macOS packaging</b>: staging, signing, zipping and checksums now run from one script, ready for Developer ID signing and notarization.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Is Cathode an instrument or an analyser?</summary>
+        <p>Both. At generator mix 0 it is a clean analyser and pass-through. Turn up a generator and the same X/Y shape becomes audio, either layered over the track or replacing it.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it change my audio?</summary>
+        <p>Not unless you ask it to. The analyser path never writes to the sample stream. The vector and generator layers have their own mix and level controls; dry audio continues underneath when they are mixed in.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need Max for Live or Ableton?</summary>
+        <p>No. The Max for Live-inspired modules are rebuilt as native code inside Cathode and run in any supported AU, VST3 or CLAP host.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which plug-in formats are included?</summary>
+        <p>AU, VST3 and CLAP, plus a standalone app. AU is macOS-only. Linux includes VST3, CLAP and standalone.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does it run natively on Apple Silicon?</summary>
+        <p>Yes. The macOS download is a universal binary with native arm64 and x86_64 slices.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What is the oldest supported macOS?</summary>
+        <p>macOS 11 Big Sur.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a Windows build?</summary>
+        <p>Not in 1.8.4. The product currently ships macOS and Linux builds.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where do the plug-ins go?</summary>
+        <p>macOS: <code>~/Library/Audio/Plug-Ins/Components</code>, <code>VST3</code> and <code>CLAP</code>. Linux: <code>~/.clap</code> and <code>~/.vst3</code>. Full notes are in <code>INSTALL.txt</code> inside the download.</p>
+      </details>
+      <details class="faq-item">
+        <summary>My host does not see Cathode. What should I do?</summary>
+        <p>Quit and reopen the host, then rescan plug-ins. Confirm the bundle is in the folder for the format your host uses. For the AU, run <code>auval -v aufx Ctde Roau</code> in Terminal and send the output if it fails.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Does Cathode need iLok or online activation?</summary>
+        <p>No. There is no dongle, no iLok account and no activation server.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is there a demo?</summary>
+        <p>Yes — the <a href="#demo">playable browser demo</a> on this page runs six generators and Oscilloscope V2 in the 1999 desktop. The full plug-in has nineteen generators, four scopes and the plug-in formats.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is Pro Tools supported?</summary>
+        <p>No. Cathode does not include AAX; Pro Tools users cannot load it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ GET -->
+<section class="section get-section" id="get">
+  <div class="wrap">
+    <div class="get-panel">
+      <div class="get-copy">
+        <p class="eyebrow">CATHODE 1.8.4</p>
+        <h2>See your sound.<br>Then play the picture.</h2>
+        <p>Cathode 1.8.4 is in final release preparation for macOS and Linux. This page is its pre-release home, and the browser demo above is free to play. The Gumroad listing is not live yet — when it opens, this section will carry the download links.</p>
+        <div class="get-actions">
+          <a class="btn btn-ghost" href="#demo">Back to the demo</a>
+          <button type="button" class="btn btn-primary" id="get-play-btn">▶ Play the browser demo</button>
+        </div>
+        <p class="small-note get-status"><span class="dot amber"></span>Release status: pre-release · macOS universal and Linux packages prepared · no purchase link yet</p>
+      </div>
+      <div class="get-box">
+        <h3>In the 1.8.4 download</h3>
+        <ul class="check-list">
+          <li>macOS universal build: AU, VST3 and CLAP plug-ins plus the standalone app.</li>
+          <li>Linux x86_64 build: VST3 and CLAP plug-ins plus the standalone app, as <code>.deb</code> and tarball.</li>
+          <li>The full manual (<code>README.md</code>), installation notes and third-party licence texts.</li>
+          <li><code>SHA256SUMS.txt</code> for checking the download.</li>
+        </ul>
+        <h3>Credits</h3>
+        <p class="small-note">Built with JUCE and clap-juce-extensions. Module and folder icons include NineIcons Redux (MIT) and Red Star OS 3.0 folder artwork. The scope readout font is VT323 (SIL Open Font License 1.1). The browser demo uses a JavaScript port of Cathode’s generator engines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-wrap">
+    <div class="footer-brand">
+      <span class="brand-name">CATHODE</span>
+      <span class="brand-ver">1.8.4</span>
+      <p>Dual-trace audio oscilloscope &amp; vector generator by Rose Audio.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#demo">Demo</a>
+      <a href="#generators">Generators</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#changelog">Changelog</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="footer-lic">
+      <p>Third-party licences</p>
+      <a href="assets/licenses/VT323-OFL.txt">VT323 — SIL OFL 1.1</a>
+      <a href="assets/licenses/NineIcons-MIT.txt">NineIcons Redux — MIT</a>
+      <a href="assets/licenses/RedStar-Media.txt">Red Star OS 3.0 artwork notice</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 Rose Audio · Cathode 1.8.4 · This is a pre-release page; the store listing is not live yet.</p>
+    <p>Browser demo runs locally in your browser. No audio leaves your device.</p>
+  </div>
+</footer>
+
+<script src="assets/demo.js" defer></script>
+</body>
+</html>

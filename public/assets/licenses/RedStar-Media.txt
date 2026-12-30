@@ -1,0 +1,9 @@
+Red Star OS 3.0 folder artwork
+
+The redstar_folder.png (64 px) and redstar_folder_16.png (32 px source for the
+16 px display) icons in this directory are from the Red Star OS 3.0 icon set
+collected in RedStar-Media:
+
+  https://github.com/BlackOtton/RedStar-Media
+
+They are redistributed in Cathode with permission.

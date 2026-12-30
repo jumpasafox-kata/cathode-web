@@ -1,0 +1,4 @@
+.vercel
+.DS_Store
+SITE_ID.txt
+.env*
