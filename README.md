@@ -2,7 +2,7 @@
 
 Landing page and in-browser demo for Cathode, a dual-trace audio oscilloscope and vector generator for AU, VST3 and CLAP hosts with a standalone app.
 
-Live at **<https://cathode-web.vercel.app>**.
+Live at **<https://cathode-web.vercel.app>**, deployed from `main` by Vercel.
 
 The page carries the product copy: hero, desktop themes, the 19 generators and 4 scopes, features, compatibility, requirements, the 1.8.4 changelog and the FAQ.
 
